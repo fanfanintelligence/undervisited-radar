@@ -68,8 +68,8 @@ def score_game(g, boost, quiet):
         ratio *= 0.3
     # staying power from favorites ratio and session length (noisy)
     fav_r = g["favorites"] / max(visits, 1)
-    st = max(0.3, min(2.2, (fav_r / 0.055) ** 0.7 * (g["avg_session_min"] / 13.0) ** 0.5))
-    s = ratio * st
+    staying_power = max(0.3, min(2.2, (fav_r / 0.055) ** 0.7 * (g["avg_session_min"] / 13.0) ** 0.5))
+    s = ratio * staying_power
     if surge:
         s *= 0.4  # single-surge games collapse rather than compound
     elif days > 14 and peak_share > 0.36:

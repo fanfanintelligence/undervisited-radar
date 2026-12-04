@@ -1,9 +1,3 @@
-# Undervisited Radar
-
-Ranks eligible games (<25k visits) most likely to pass 100k visits within 30 days:
-detects the platform regime from established-game growth to size the shortlist
-(empty on dead weeks), then scores each game on a capped 30-day projection of its
-current daily rate, discounting one-day surges, fading launches and old games that
-suddenly jumped, and weighting favorites/session as staying power.
-Reads `/input/*.in`, writes `/input`-matching `/output/*.out` (dirs overridable via
-`MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR`). Python 3.13, stdlib only.
+Undervisited Radar: ranks small Roblox games (under 25k visits) most likely to pass 100k visits within 30 days of a snapshot.
+Reads JSON snapshots from /input/<id>.in and writes ranked picks to /output/<id>.out (dirs overridable via MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR).
+Deterministic, stdlib-only Python 3 — run `python3 main.py`.
