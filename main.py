@@ -47,12 +47,12 @@ def score_game(g, boost, quiet):
     if surge:
         c *= 0.6  # the peak will not repeat; forecast lower
         g_rate = min(g_rate, 0.02)
-    # day-over-day growth over the last 3 days (1.0 = flat)
-    dos = ((d[-1] / max(d[-2], 1.0)) * (d[-2] / max(d[-3], 1.0))) ** 0.5
+    # geometric-mean day-over-day growth over the last 3 days (1.0 = flat)
+    dos_growth = ((d[-1] / max(d[-2], 1.0)) * (d[-2] / max(d[-3], 1.0))) ** 0.5
     # sustained smooth ramp: the breakout archetype
-    ramp = mom > 1.5 and dos > 1.03 and peak_share < 0.45 and l3 > 1.0
+    ramp = mom > 1.5 and dos_growth > 1.03 and peak_share < 0.45 and l3 > 1.0
     if ramp:
-        g_rate = min(0.35, max(g_rate, (dos - 1.0) * 1.1))
+        g_rate = min(0.35, max(g_rate, (dos_growth - 1.0) * 1.1))
     if days <= 7:
         g_rate *= 0.3 if nact <= 2 else 0.55  # launch rates cool off
     # 30-day projection: capped compounding for 12 days then hold
