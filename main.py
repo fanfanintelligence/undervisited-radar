@@ -36,7 +36,7 @@ def score_game(g, boost, quiet):
     if days <= 7:
         # calendar-3 mean dilutes young games still ramping from zero
         c = max(c, sum(act) / nact)
-    l3 = c / max(r7, 1.0)
+    late_ratio = c / max(r7, 1.0)  # current rate vs recent-half average
     g_rate = max(-0.10, min(0.25, mom ** 0.35 - 1.0)) * boost
     # a surge concentrates its late volume into one or two peak days;
     # genuine ramps spread it (established breakouts: peak_share <= 0.34)
@@ -50,7 +50,7 @@ def score_game(g, boost, quiet):
     # geometric-mean day-over-day growth over the last 3 days (1.0 = flat)
     dos_growth = ((d[-1] / max(d[-2], 1.0)) * (d[-2] / max(d[-3], 1.0))) ** 0.5
     # sustained smooth ramp: the breakout archetype
-    ramp = mom > 1.5 and dos_growth > 1.03 and peak_share < 0.45 and l3 > 1.0
+    ramp = mom > 1.5 and dos_growth > 1.03 and peak_share < 0.45 and late_ratio > 1.0
     if ramp:
         g_rate = min(0.35, max(g_rate, (dos_growth - 1.0) * 1.1))
     if days <= 7:
@@ -64,7 +64,7 @@ def score_game(g, boost, quiet):
             cur *= 1.0 + g_rate
     need = 100000 - visits
     ratio = proj / need if need > 0 else 9.0
-    if l3 < 0.75:  # already fading
+    if late_ratio < 0.75:  # already fading
         ratio *= 0.3
     # staying power from favorites ratio and session length (noisy)
     fav_r = g["favorites"] / max(visits, 1)
