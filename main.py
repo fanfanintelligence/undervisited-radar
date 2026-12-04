@@ -98,7 +98,7 @@ def solve(snap):
         k, boost, quiet = 10, 1.2, False
     elig = [g for g in games if g["visits"] < 25000]
     scored = sorted(((score_game(g, boost, quiet), g["id"]) for g in elig), reverse=True)
-    return [gid for s, gid in scored[:k] if s > 0.03]
+    return [gid for s, gid in scored[:k] if s > 0.025]  # admit borderline candidates
 
 def main():
     if not os.path.isdir(IN_DIR):
